@@ -1,0 +1,857 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cinzel:wght@400;700&display=swap');
+
+:root {
+    --cor-fundo: #d9c19b; /* Bege Pergaminho */
+    --cor-principal: #4B0B0B; /* Vinho Muito Escuro */
+    --cor-detalhe: #C2A878; /* Dourado */
+    --cor-contraste: #5e3a19; /* Marrom Clássico */
+    --cor-sombra: black;
+    --fonte-principal: 'Playfair Display', Georgia, serif;
+    --fonte-secundaria: 'Cinzel', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    color: var(--cor-principal);
+    background-color: var(--cor-fundo);
+    line-height: 1.6;
+    min-height: 100vh;
+  
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><line x1="0" y1="0" x2="100" y2="100" stroke="%235e3a19" stroke-width="0.5"/><line x1="100" y1="0" x2="0" y2="100" stroke="%235e3a19" stroke-width="0.5"/></svg>');
+    background-size: 50px;
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-secundaria);
+    color: var(--cor-contraste);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+a {
+    color: var(--cor-principal);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--cor-detalhe);
+}
+
+.container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    padding-left: 200px; 
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 180px;
+    height: 100%;
+    background-color: var(--cor-principal); 
+    padding-top: 50px;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.sidebar h3 {
+    text-align: center;
+    color: var(--cor-detalhe);
+    margin-bottom: 30px;
+    font-size: 1.5em;
+    padding: 0 10px;
+}
+
+.nav-list {
+    list-style: none;
+}
+
+.nav-item a {
+    display: block;
+    color: var(--cor-fundo);
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s, box-shadow 0.3s;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-item a:hover {
+    background-color: var(--cor-contraste); /* Marrom */
+    color: white;
+    box-shadow: 0 0 15px var(--cor-detalhe);
+    text-shadow: 0 0 5px var(--cor-detalhe);
+}
+
+/* --- Linha Divisória Renascentista --- */
+.divider {
+    border: none;
+    height: 30px;
+    background-color: var(--cor-detalhe);
+    margin: 40px 0;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.divider::before, .divider::after {
+    content: '⚜️'; /* Arabesco/Flor de Lis */
+    color: var(--cor-contraste);
+    font-size: 20px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    text-shadow: 1px 1px 1px var(--cor-principal);
+}
+
+.divider::before {
+    left: 10px;
+}
+
+.divider::after {
+    right: 10px;
+}
+
+/* --- Elementos de Estilo (Caixas, Bordas) --- */
+
+.pergaminho-box {
+    padding: 30px;
+    background-color: var(--cor-fundo);
+    border: 5px solid var(--cor-contraste);
+    border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect x="0" y="0" width="100" height="100" fill="%23d9c19b" stroke="%235e3a19" stroke-width="5" rx="10"/></svg>') 10;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+    margin: 20px 0;
+    position: relative;
+}
+
+.pergaminho-box::before, .pergaminho-box::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--cor-detalhe);
+    z-index: 1;
+}
+
+.pergaminho-box::before {
+    top: -3px;
+    left: -3px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.pergaminho-box::after {
+    bottom: -3px;
+    right: -3px;
+    border-left: none;
+    border-top: none;
+}
+
+.icon-dourado {
+    color: var(--cor-detalhe);
+    font-size: 1.5em;
+    margin-right: 10px;
+    text-shadow: 0 0 5px var(--cor-contraste);
+}
+
+/* --- ANIMAÇÕES GERAIS --- */
+
+/* 1. Fade-in */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* 2. Citações Interativas (Hover Glow) */
+.citacao {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 10px 5px;
+    border-left: 3px solid var(--cor-detalhe);
+    font-style: italic;
+    cursor: help;
+    transition: text-shadow 0.3s, background-color 0.3s;
+}
+
+.citacao:hover {
+    color: white;
+    background-color: var(--cor-principal);
+    text-shadow: 0 0 15px var(--cor-detalhe); /* Efeito Brilho Dourado */
+}
+
+/* --- ÍNDEX (index.html) --- */
+
+/* Título Central Animado */
+.main-title {
+    font-size: 3em;
+    text-align: center;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation-delay: 0.5s;
+}
+
+/* Slideshow CSS-Only */
+.slideshow-container {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid var(--cor-detalhe);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.slideshow {
+    display: flex;
+    width: 400%; /* 4 slides */
+    transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+    width: 25%;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* O "hack" com radio buttons para o slideshow */
+#radio1:checked ~ .slideshow { transform: translateX(0%); }
+#radio2:checked ~ .slideshow { transform: translateX(-25%); }
+#radio3:checked ~ .slideshow { transform: translateX(-50%); }
+#radio4:checked ~ .slideshow { transform: translateX(-75%); }
+
+.navigation-manual {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+}
+
+.manual-btn {
+    border: 2px solid var(--cor-detalhe);
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 50%;
+    margin: 5px;
+    transition: background-color 0.3s;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.manual-btn:hover {
+    background-color: var(--cor-detalhe);
+}
+
+/* Frase Rotativa */
+.frase-rotativa-container {
+    height: 50px;
+    overflow: hidden;
+    text-align: center;
+    margin: 30px 0;
+}
+
+@keyframes rotateText {
+    0% { transform: translateY(0); }
+    20% { transform: translateY(0); }
+
+    25% { transform: translateY(-33%); }
+    45% { transform: translateY(-33%); }
+
+    50% { transform: translateY(-66%); }
+    70% { transform: translateY(-66%); }
+
+    75% { transform: translateY(-100%); }
+    95% { transform: translateY(-100%); }
+
+    100% { transform: translateY(0); } /* Volta ao inicio */
+}
+
+.frase-rotativa {
+    display: block;
+    animation: rotateText 10s infinite;
+    font-size: 1.5em;
+    font-style: italic;
+    font-weight: 700;
+}
+
+/* Botão e Pergaminho Animado */
+.botao-pergaminho {
+    display: block;
+    width: 250px;
+    margin: 30px auto;
+    padding: 15px 25px;
+    background-color: var(--cor-detalhe);
+    color: var(--cor-principal);
+    border: 2px solid var(--cor-contraste);
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.botao-pergaminho:hover {
+    background-color: var(--cor-contraste);
+    color: white;
+    transform: scale(1.05);
+}
+
+.pergaminho-animado-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 30px auto;
+    overflow: hidden;
+}
+
+.pergaminho-animado {
+    height: 0; /* Inicia enrolado */
+    background-color: var(--cor-fundo);
+    border: 5px solid var(--cor-contraste);
+    padding: 0 30px;
+    overflow: hidden;
+    transition: height 2s ease-in-out, padding 2s ease-in-out;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Usa :target para a animação do pergaminho */
+#pergaminho-poema:target .pergaminho-animado {
+    height: 400px;
+    padding: 30px;
+}
+
+.pergaminho-poema-conteudo {
+    opacity: 0;
+    transition: opacity 1s 1.5s; /* Atraso para aparecer após desenrolar */
+}
+
+#pergaminho-poema:target .pergaminho-poema-conteudo {
+    opacity: 1;
+}
+
+/* Retrato de Camões */
+.retrato-camoes-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.retrato-camoes {
+    width: 250px;
+    height: 300px;
+    border-radius: 5px;
+    border: 5px solid var(--cor-detalhe);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+    transition: transform 0.5s, box-shadow 0.5s;
+    object-fit: cover;
+    filter: grayscale(100%); /* Efeito de retrato antigo */
+}
+
+.retrato-camoes:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 0 30px var(--cor-detalhe);
+    filter: grayscale(0%); /* Revela a cor no hover */
+}
+
+/* --- AMOR IDEALIZADO (idealizado.html) --- */
+
+.idealizado-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.ideal-card {
+    background-color: var(--cor-fundo);
+    border: 3px solid var(--cor-detalhe);
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.ideal-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-contraste);
+}
+
+.metaphora-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--cor-contraste);
+    display: flex;
+    align-items: center;
+}
+
+/* Ícones de Corações Inteiros Animados */
+@keyframes pulseHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.icon-heart-ideal {
+    color: var(--cor-detalhe);
+    font-size: 2em;
+    display: inline-block;
+    margin: 20px 10px;
+    animation: pulseHeart 1.5s infinite;
+}
+
+/* --- AMOR REAL (real.html) --- */
+
+/* Fundo mais escuro e dramático */
+.real-page {
+    background-color: #333;
+    color: var(--cor-fundo);
+    background-image: none;
+}
+
+.real-page h1, .real-page h2, .real-page h3 {
+    color: var(--cor-detalhe);
+}
+
+.real-page a {
+    color: var(--cor-fundo);
+}
+
+/* Estilo para Caixa de Texto Estilo Antigo (real.html) */
+.old-style-box {
+    background-color: var(--cor-principal);
+    border: 3px solid var(--cor-detalhe);
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+/* Poema com Efeito Máquina de Escrever */
+.maquina-escrever {
+    width: 0;
+    overflow: hidden;
+    border-right: 0.15em solid var(--cor-detalhe); /* Cursor */
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: 0.15em;
+    animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+    font-family: monospace; /* Fonte para o efeito */
+    font-size: 1.2em;
+    max-width: 100%;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--cor-detalhe); }
+}
+
+/* Ícones de Corações Partidos Animados */
+@keyframes shakeHeart {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.icon-broken-heart {
+    color: var(--cor-principal); /* No fundo escuro, a cor do coração é o vinho */
+    background-color: var(--cor-detalhe); /* Dourado de fundo para destacar */
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 2em;
+    display: inline-block;
+    margin: 20px 10px;
+    animation: shakeHeart 1s infinite;
+}
+
+
+/* --- CONCEPÇÃO PLATÔNICA (platonico.html) --- */
+
+.platonico-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.icon-grego {
+    font-size: 2.5em;
+    color: var(--cor-detalhe);
+    margin: 0 15px;
+}
+
+/* Balança Animada Razão x Emoção (CSS-only) */
+.balanca-container {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.balanca {
+    display: inline-block;
+    position: relative;
+    width: 250px;
+    height: 150px;
+    border-top: 5px solid var(--cor-contraste);
+    border-bottom: 5px solid var(--cor-contraste);
+}
+
+.prato {
+    position: absolute;
+    width: 100px;
+    padding: 10px;
+    background-color: var(--cor-detalhe);
+    color: var(--cor-principal);
+    font-weight: 700;
+    border: 2px solid var(--cor-contraste);
+    bottom: 0;
+    transition: transform 1.5s ease-in-out;
+}
+
+.prato-razao {
+    left: 0;
+    transform-origin: bottom center;
+    /* Animação: Razão "pesa" mais que a emoção idealizada */
+    animation: balanceR 4s infinite alternate;
+}
+
+.prato-emocao {
+    right: 0;
+    transform-origin: bottom center;
+    animation: balanceE 4s infinite alternate;
+}
+
+@keyframes balanceR {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+@keyframes balanceE {
+    from { transform: rotate(5deg); }
+    to { transform: rotate(-5deg); }
+}
+
+/* --- COMPARAÇÃO (comparacao.html) --- */
+
+.flip-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+    perspective: 1000px; /* Para o efeito 3D */
+}
+
+.flip-card {
+    background-color: transparent;
+    height: 250px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* O "hack" com :hover para o flip card */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    padding: 20px;
+    border: 3px solid var(--cor-detalhe);
+}
+
+.flip-card-front {
+    background-color: var(--cor-fundo);
+    color: var(--cor-principal);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.flip-card-back {
+    background-color: var(--cor-principal);
+    color: var(--cor-fundo);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Medidor Animado */
+.medidor-container {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.medidor-barra {
+    width: 80%;
+    height: 30px;
+    background-color: var(--cor-contraste);
+    margin: 10px auto;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.ideal-fill, .real-fill {
+    height: 100%;
+    position: absolute;
+    transition: width 2s ease-in-out;
+}
+
+.ideal-fill {
+    background-color: var(--cor-detalhe);
+    width: 70%; /* Por exemplo: 70% Idealizado */
+    left: 0;
+    animation: fillIdeal 3s forwards;
+}
+
+.real-fill {
+    background-color: var(--cor-principal);
+    width: 30%; /* O restante: 30% Real */
+    right: 0;
+    animation: fillReal 3s forwards;
+}
+
+@keyframes fillIdeal {
+    from { width: 0%; }
+    to { width: 70%; }
+}
+
+@keyframes fillReal {
+    from { width: 0%; }
+    to { width: 30%; }
+}
+
+.medidor-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    padding: 0 10px;
+}
+
+.label-ideal { left: 0; }
+.label-real { right: 0; }
+
+/* --- CONTATO (contato.html) --- */
+
+/* Caixa simulando Inbox */
+.inbox-simulacao {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: var(--cor-principal);
+    border: 5px solid var(--cor-detalhe);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.inbox-header {
+    color: var(--cor-fundo);
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--cor-detalhe);
+    padding-bottom: 10px;
+}
+
+/* Envelope Abrindo Animado (CSS-only com checkbox hack) */
+.envelope-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#open-mail {
+    display: none;
+}
+
+.envelope {
+    position: relative;
+    width: 200px;
+    height: 120px;
+    margin: 0 auto;
+    background-color: var(--cor-detalhe);
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-detalhe);
+    transform-origin: top;
+    transition: transform 0.5s ease-in-out;
+    border-radius: 5px 5px 0 0;
+}
+
+.envelope-flap::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 60px 100px 0 100px;
+    border-color: var(--cor-principal) transparent transparent transparent;
+    top: 0;
+    left: 0;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background-color: var(--cor-fundo);
+    top: 5%;
+    left: 5%;
+    transform: translateY(100%); /* Começa embaixo */
+    transition: transform 1s ease-in-out;
+    padding: 15px;
+    border: 1px solid var(--cor-contraste);
+    color: var(--cor-principal);
+}
+
+/* Animação de Abertura */
+#open-mail:checked + .envelope .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+#open-mail:checked + .envelope .envelope-letter {
+    transform: translateY(-5%); /* Desliza para cima */
+    transition-delay: 0.5s;
+}
+
+/* Botão Voltar ao Topo em formato de pena antiga */
+.btn-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--cor-detalhe);
+    color: var(--cor-principal);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 1.5em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-top:hover {
+    background-color: var(--cor-principal);
+    color: var(--cor-detalhe);
+    transform: scale(1.1);
+}
+
+/* Arabescos nos Cantos (Para contato.html) */
+.corner-ornament {
+    position: absolute;
+    font-size: 4em;
+    color: var(--cor-detalhe);
+    text-shadow: 1px 1px 2px var(--cor-sombra);
+    z-index: 5;
+    pointer-events: none;
+}
+.top-left { top: 0; left: 0; transform: translate(-30%, -30%); }
+.top-right { top: 0; right: 0; transform: translate(30%, -30%) rotateY(180deg); }
+.bottom-left { bottom: 0; left: 0; transform: translate(-30%, 30%) rotateX(180deg); }
+.bottom-right { bottom: 0; right: 0; transform: translate(30%, 30%) rotate(180deg); }
+
+/* --- Responsividade (Mobile First) --- */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding-top: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar h3 {
+        display: none;
+    }
+
+    .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-item {
+        flex: 1 1 auto;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .nav-item a {
+        padding: 10px;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9em;
+    }
+
+    .container {
+        padding: 20px;
+        margin-top: 0;
+    }
+
+    .main-title {
+        font-size: 2em;
+    }
+
+    .flip-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .medidor-barra {
+        width: 100%;
+    }
+
+    .balanca {
+        width: 100%;
+    }
+}
+
+#poema-triste:target .pergaminho-animado {
+    height: 400px;
+    padding: 30px;
+}
+
+#poema-triste:target .pergaminho-poema-conteudo {
+    opacity: 1;
+}
